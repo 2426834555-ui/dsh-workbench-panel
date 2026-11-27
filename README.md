@@ -19,11 +19,23 @@
 
 前置：装了 DSH 桌面版，并且至少启动过一次（这样 `~/.dsh/profiles/desktop` 才会存在）。
 
-### 方式一：npm（推荐）
+### 方式零：git clone（推荐）
+
+```bash
+git clone https://github.com/2426834555-ui/dsh-workbench-panel.git
+cd dsh-workbench-panel
+node install.mjs
+```
+
+clone 下来就是当前发布版，`package.json` 里的版本号是唯一权威；`lib/` 里是已构建产物，**不需要再 build**。目录内没有任何备份文件，`.gitattributes` 已把换行钉成 LF，各家 `core.autocrlf` 设置不同也不会导致内容 diff。
+
+### 方式一：npm
 
 ```bash
 npx dsh-workbench-panel
 ```
+
+> ⚠️ npm 上的 `dsh-workbench-panel` 仍停在 **0.1.1**，远落后于本仓库（当前 **1.0.1**，多了终端页、内嵌查找、git 胶囊等）。想要现在的界面请用方式零。
 
 它会把包装进 `~/.dsh/plugins/`、在 profile 的 `node_modules` 里建软链、并把插件注册进 `dsh.profile.bundles`。
 
@@ -57,3 +69,4 @@ node install.mjs --remove
 - 全本地运行：文件读写只在你选定的目录内（服务端校验相对路径，不允许 `..` 逃逸），不联网、不上传。
 - 数据都存本地：面板宽度/停靠侧存在浏览器 localStorage，隐藏目录等设置存在 DSH profile 的 config 里。
 - 与 DSH 其他插件无耦合；卸载不会影响对话历史。
+- **面板占位冲突**：本插件和 `@jiyr0119/dsh-workspace-explorer` 都往同一个右侧面板位注册，两个同时留在 `dsh.profile.bundles` 里会互相抢——表面现象就是面板 Tab 有时是「文件 / 终端」，有时变成「文件 / 设置」加一个 Star 横幅。要稳定用本插件，先把 explorer 卸掉。
